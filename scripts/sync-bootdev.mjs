@@ -91,9 +91,9 @@ src = src.replace(statsRe, `const BD_STATS = {${body}};`);
 // --- report ----------------------------------------------------------------
 for (const n of added) console.log(`+ ${n.d}  ${n.t}`);
 if (!added.length) console.log("journey: nothing new");
-for (const k of Object.keys(next)) {
-  if (k !== "synced" && prev[k] !== next[k]) console.log(`~ ${k}: ${prev[k]} -> ${next[k]}`);
-}
+const changed = Object.keys(next).filter(k => k !== "synced" && prev[k] !== next[k]);
+for (const k of changed) console.log(`~ ${k}: ${prev[k]} -> ${next[k]}`);
 
-if (DRY) console.log("\n--dry-run: js/data.js not written");
+if (!added.length && !changed.length) console.log("\nup to date, js/data.js not written");
+else if (DRY) console.log("\n--dry-run: js/data.js not written");
 else { await writeFile(FILE, src); console.log("\nwrote js/data.js"); }
