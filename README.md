@@ -7,6 +7,7 @@ A personal website that looks like Neovim. Plain HTML, CSS and JS, with no build
 | I want to…                              | File              |
 | --------------------------------------- | ----------------- |
 | add a project or a boot.dev milestone   | `js/data.js`      |
+| pull new boot.dev courses and stats     | `node scripts/sync-bootdev.mjs` (`--dry-run` to preview) |
 | edit the text of about.md, contact.md … | `js/buffers.js`   |
 | add an `:command`                       | `js/commands.js`  |
 | add a key mapping                       | `js/keys.js`      |

@@ -1,6 +1,7 @@
 /* Every "file" you can open. Each buffer returns its lines in {cls|text} markup. */
 
 function sha(str){ let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0).toString(16).padStart(8, "0").slice(0, 7); }
+const num = n => n.toLocaleString("en-US");
 const xpBar = (cur, max, w = 20) => { const f = Math.round(cur / max * w); return "█".repeat(f) + "░".repeat(w - f); };
 
 const field = (k, v, w = 5) => `{v|${k}}${" ".repeat(Math.max(0, w - k.length))} {o|=} ${v},`;
@@ -77,15 +78,15 @@ const B = {
     "{h|# boot.dev}",
     "",
     "Learning backend development on boot.dev since October 2023.",
-    `{c|<!-- snapshot of my profile, the live one is at -->}`,
+    `{c|<!-- snapshot of my profile from ${BD_STATS.synced}, the live one is at -->}`,
     `{a:${BD}/u/beargruug|${BD}/u/beargruug}`,
     "",
     "{h|## Stats}",
-    "{m|-} level:        {n|58} (Scholar)",
-    `{m|-} next level:   {ok|${xpBar(1760, 4960)}} {n|1,760} / {n|4,960} XP`,
-    "{m|-} lessons:      {n|737} solved",
-    "{m|-} xp:           {n|152,240} earned",
-    "{m|-} leaderboard:  top {n|8.5%}",
+    `{m|-} level:        {n|${BD_STATS.level}} (${BD_STATS.role})`,
+    `{m|-} next level:   {ok|${xpBar(BD_STATS.xpLevel, BD_STATS.xpLevelMax)}} {n|${num(BD_STATS.xpLevel)}} / {n|${num(BD_STATS.xpLevelMax)}} XP`,
+    `{m|-} lessons:      {n|${num(BD_STATS.lessons)}} solved`,
+    `{m|-} xp:           {n|${num(BD_STATS.xp)}} earned`,
+    `{m|-} leaderboard:  top {n|${BD_STATS.top}%}`,
     "",
     "{h|## Journey}",
     "{c|<!-- try :Git log for the same thing, fugitive style -->}",
@@ -99,7 +100,7 @@ const B = {
     ...JOURNEY.slice().reverse().map((j, i) =>
       `{v|${sha(j.d + j.t)}} ${i === 0 ? "{t|(HEAD -> main)} " : ""}{n|${j.d.padEnd(10)}} ${j.url ? `{a:${j.url}|${j.t}}` : j.t}`),
     "",
-    "{c|# 15 commits. press gx on a line to open the certificate.}",
+    `{c|# ${JOURNEY.length} commits. press gx on a line to open the certificate.}`,
   ]},
 
   "monkeytype.lua": {ft:"lua", lines:() => {
