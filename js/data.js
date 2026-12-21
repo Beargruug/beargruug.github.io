@@ -14,7 +14,7 @@ const PROJECTS = [
 const BD = "https://www.boot.dev";
 const CERT = id => `${BD}/certificates/${id}`;
 /* BD_STATS and new JOURNEY entries come from `node scripts/sync-bootdev.mjs`. */
-const BD_STATS = {level:64, role:"Arcanist", xpLevel:2053, xpLevelMax:5440, xp:183493, lessons:829, top:6.5, synced:"2026-12-19"};
+const BD_STATS = {level:66, role:"Arcanist", xpLevel:426, xpLevelMax:5600, xp:192826, lessons:861, top:6, synced:"2026-12-21"};
 const JOURNEY = [
   {d:"2023-10-10", t:"joined boot.dev"},
   {d:"2025-12-01", t:"Learn Python for Beginners", url:CERT("86724d34-9381-49f0-9fab-3fc1c4de48ad")},
@@ -33,4 +33,5 @@ const JOURNEY = [
   {d:"2026-06-07", t:"Sharpshooter: Grandmaster, 28 sprees"},
   {d:"2026-12-10", t:"Role: Arcanist"},
   {d:"2026-12-17", t:"Learn Go", url:CERT("4c2df54a-f5a9-473d-908b-39714988f743")},
+  {d:"2026-12-21", t:"Learn HTTP Clients in Go", url:CERT("67e592e3-4921-4a9a-adb7-edc4cbd89b4b")},
 ];
